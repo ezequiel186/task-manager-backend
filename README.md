@@ -1,98 +1,298 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Task Manager - Backend
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+API REST desarrollada con NestJS para gestionar tareas personales.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+# Tecnologías
 
-## Description
+- **NestJS** - Framework de Node.js
+- **TypeORM** - ORM para bases de datos
+- **MySQL** - Base de datos relacional
+- **JWT** - Autenticación con tokens
+- **Swagger** - Documentación de API
+- **class-validator** - Validación de DTOs
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+# Requisitos Previos
 
-## Project setup
+- Node.js 18 o superior
+- MySQL 8.0 o superior
+- npm o yarn
 
+# Instalación
+
+1. **Clonar el repositorio y entrar a la carpeta:**
 ```bash
-$ npm install
+cd backend
 ```
 
-## Compile and run the project
-
+2. **Instalar dependencias:**
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+npm install
 ```
 
-## Run tests
+3. **Configurar variables de entorno:**
+
+Copia el archivo `.env.example` a `.env` y configura las variables:
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+cp .env.example .env
 ```
 
-## Deployment
+Edita el archivo `.env`:
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+```env
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=
+DB_NAME=taskmanager
+JWT_SECRET=mi_secreto_super_seguro_123
+```
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+4. **Crear la base de datos en MySQL:**
+```sql
+CREATE DATABASE taskmanager;
+```
+
+5. **Iniciar el servidor en modo desarrollo:**
+```bash
+npm run start:dev
+```
+
+El servidor estará disponible en: `http://localhost:3000`
+
+# Documentación API (Swagger)
+
+Una vez iniciado el servidor, accede a la documentación interactiva en:
+
+**http://localhost:3000/api/docs**
+
+# Estructura del Proyecto
+
+```
+src/
+├── auth/                 # Módulo de autenticación
+│   ├── dto/             # DTOs de validación (login, register)
+│   ├── auth.controller.ts
+│   ├── auth.service.ts
+│   ├── auth.module.ts
+│   └── jwt.guard.ts     # Guard JWT para proteger rutas
+├── users/               # Módulo de usuarios
+│   ├── entities/
+│   │   └── user.entity.ts
+│   └── users.module.ts
+├── categories/          # Módulo de categorías
+│   ├── dto/
+│   │   ├── create-category.dto.ts
+│   │   └── update-category.dto.ts
+│   ├── entities/
+│   │   └── category.entity.ts
+│   ├── categories.controller.ts
+│   ├── categories.service.ts
+│   └── categories.module.ts
+├── tasks/               # Módulo de tareas
+│   ├── dto/
+│   │   ├── create-task.dto.ts
+│   │   └── update-task.dto.ts
+│   ├── entities/
+│   │   └── task.entity.ts
+│   ├── tasks.controller.ts
+│   ├── tasks.service.ts
+│   └── tasks.module.ts
+├── app.module.ts        # Módulo principal
+└── main.ts              # Punto de entrada
+```
+
+# Modelo de Datos
+
+# **Entidad: User**
+```typescript
+- id: number (Primary Key)
+- email: string (único)
+- password: string (hasheada con bcrypt)
+- name: string
+- tasks: Task[] (relación uno a muchos)
+- categories: Category[] (relación uno a muchos)
+```
+
+# **Entidad: Category**
+```typescript
+- id: number (Primary Key)
+- name: string
+- userId: number (Foreign Key → User)
+- user: User (relación muchos a uno)
+- tasks: Task[] (relación uno a muchos)
+```
+
+# **Entidad: Task**
+```typescript
+- id: number (Primary Key)
+- title: string
+- description: string (nullable)
+- completed: boolean (default: false)
+- userId: number (Foreign Key → User)
+- categoryId: number (Foreign Key → Category, nullable)
+- user: User (relación muchos a uno)
+- category: Category (relación muchos a uno)
+```
+
+# Endpoints Principales
+
+# **Autenticación**
+| Método | Endpoint | Descripción | Autenticación |
+|--------|----------|-------------|---------------|
+| POST | `/api/auth/register` | Registrar nuevo usuario | No |
+| POST | `/api/auth/login` | Iniciar sesión | No |
+
+**Ejemplo de registro:**
+```json
+POST /api/auth/register
+{
+  "name": "Juan Pérez",
+  "email": "juan@example.com",
+  "password": "123456"
+}
+```
+
+**Respuesta:**
+```json
+{
+  "id": 1,
+  "email": "juan@example.com",
+  "name": "Juan Pérez"
+}
+```
+
+**Ejemplo de login:**
+```json
+POST /api/auth/login
+{
+  "email": "juan@example.com",
+  "password": "123456"
+}
+```
+
+**Respuesta:**
+```json
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "user": {
+    "id": 1,
+    "email": "juan@example.com",
+    "name": "Juan Pérez"
+  }
+}
+```
+
+# **Categorías** (requieren autenticación)
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| GET | `/api/categories` | Listar categorías del usuario |
+| POST | `/api/categories` | Crear nueva categoría |
+| DELETE | `/api/categories/:id` | Eliminar categoría |
+
+**Ejemplo de creación:**
+```json
+POST /api/categories
+Headers: { "Authorization": "Bearer TOKEN" }
+{
+  "name": "Trabajo"
+}
+```
+
+# **Tareas** (requieren autenticación)
+| Método | Endpoint | Descripción |
+|--------|----------|-------------|
+| GET | `/api/tasks` | Listar tareas del usuario |
+| POST | `/api/tasks` | Crear nueva tarea |
+| GET | `/api/tasks/:id` | Obtener tarea específica |
+| PATCH | `/api/tasks/:id` | Actualizar tarea |
+| DELETE | `/api/tasks/:id` | Eliminar tarea |
+| GET | `/api/tasks/export` | Exportar tareas a CSV |
+
+**Ejemplo de creación:**
+```json
+POST /api/tasks
+Headers: { "Authorization": "Bearer TOKEN" }
+{
+  "title": "Completar TP de Programación",
+  "description": "Terminar backend y frontend",
+  "categoryId": 1
+}
+```
+
+**Ejemplo de actualización:**
+```json
+PATCH /api/tasks/1
+Headers: { "Authorization": "Bearer TOKEN" }
+{
+  "completed": true
+}
+```
+
+# Autenticación
+
+El sistema utiliza **JWT (JSON Web Tokens)** para la autenticación.
+
+# **Cómo autenticarse:**
+
+1. Registra un usuario con `POST /api/auth/register`
+2. Inicia sesión con `POST /api/auth/login`
+3. Guarda el `access_token` recibido
+4. Incluye el token en las peticiones protegidas:
+
+```
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+# Reglas de Negocio
+
+- Un usuario solo puede ver y gestionar sus propias tareas y categorías
+- Las tareas pueden tener una categoría asignada (opcional)
+- Al eliminar una categoría, sus tareas quedan sin categoría (categoryId = null)
+- Las contraseñas se almacenan hasheadas con bcrypt
+- Los tokens JWT expiran en 7 días
+
+# Scripts Disponibles
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+# Desarrollo (con hot-reload)
+npm run start:dev
+
+# Producción
+npm run build
+npm run start:prod
+
+# Testing
+npm run test
+
+# Linting
+npm run lint
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+# Solución de Problemas
 
-## Resources
+# **Error: "Unable to connect to the database"**
+- Verifica que MySQL esté corriendo
+- Revisa las credenciales en el archivo `.env`
+- Asegúrate de que la base de datos `taskmanager` existe
 
-Check out a few resources that may come in handy when working with NestJS:
+# **Error: "Port 3000 is already in use"**
+- Cambia el puerto en `main.ts` o cierra el proceso que usa el puerto 3000
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+# **Error: "JWT secret not configured"**
+- Verifica que `JWT_SECRET` esté definido en el archivo `.env`
 
-## Support
+# Notas para el Desarrollo
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+- Las migraciones se generan automáticamente con `synchronize: true` (solo para desarrollo)
+- En producción, cambiar `synchronize: false` y usar migraciones manuales
+- Los errores HTTP se manejan de forma centralizada con NestJS
+- Todas las rutas protegidas requieren el `@UseGuards(JwtAuthGuard)`
 
-## Stay in touch
+# Autor
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+Proyecto desarrollado como Trabajo Práctico Integrador de Programación IV (UTN).
 
-## License
+# Licencia
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+Este proyecto es de uso académico.
